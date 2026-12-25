@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><meta name="description" content="SARA Trading AI paper trading dashboard">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon-192.png">
+<title>SARA Trading AI</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div><div class="eyebrow">PAPER TRADING • OFFLINE-READY</div><h1>SARA <span>Trading AI</span></h1></div><div class="status"><i></i> PAPER MODE</div></header>
+<main>
+<section class="hero card"><div><div class="eyebrow">LATEST STRATEGY SIGNAL</div><div id="signal" class="signal">WAIT</div><p id="signalReason">Load a candle CSV to analyse the market.</p></div><div class="signal-meta"><span>TIMEFRAME</span><b>3 MIN</b><span>STRATEGY</span><b>EMA 9/20 + RSI + S/R</b></div></section>
+<section class="metrics">
+<div class="metric card"><small>VIRTUAL BALANCE</small><strong id="balance">₹13,000</strong></div>
+<div class="metric card"><small>OPEN P&L</small><strong id="openPnl">₹0</strong></div>
+<div class="metric card"><small>TRADES</small><strong id="tradeCount">0</strong></div>
+<div class="metric card"><small>WIN RATE</small><strong id="winRate">—</strong></div>
+</section>
+<section class="card">
+<div class="section-head"><div><h2>Market data</h2><p>Import OHLC CSV with columns: time, open, high, low, close (volume optional).</p></div><label class="upload">Import CSV<input type="file" id="csvFile" accept=".csv,text/csv"></label></div>
+<div class="row"><button id="demoBtn" class="secondary">Load demo data</button><button id="clearData" class="ghost">Clear chart data</button></div>
+<div id="dataStatus" class="hint">No market data loaded. Demo data is simulated, not live.</div>
+<div class="table-wrap"><table><thead><tr><th>Indicator</th><th>Latest</th><th>Rule</th></tr></thead><tbody id="indicatorRows"><tr><td colspan="3">Waiting for data</td></tr></tbody></table></div>
+</section>
+<section class="card">
+<div class="section-head"><div><h2>Paper trade ticket</h2><p>Underlying-price simulation only; not options premium or broker execution.</p></div></div>
+<div class="ticket-grid">
+<label>Entry price<input id="entry" type="number" step="0.05" placeholder="Auto from latest close"></label>
+<label>Stop loss<input id="sl" type="number" step="0.05" placeholder="Auto from ATR"></label>
+<label>Target<input id="target" type="number" step="0.05" placeholder="Auto 1:2"></label>
+<label>Risk budget (₹)<input id="risk" type="number" value="650" min="1"></label>
+</div>
+<div class="row"><button id="fillSignal" class="secondary">Fill from signal</button><button id="openTrade" class="primary">Open paper trade</button></div>
+<div class="hint" id="sizeHint">Position size will be calculated from risk budget ÷ stop distance.</div>
+</section>
+<section class="card">
+<div class="section-head"><div><h2>Open position</h2><p>Close manually or update mark price from the latest imported candle.</p></div></div>
+<div id="openPosition" class="empty">No open paper position.</div>
+<div class="row"><button id="markNow" class="secondary">Update P&L from latest candle</button><button id="closeTrade" class="danger">Close position</button></div>
+</section>
+<section class="card">
+<div class="section-head"><div><h2>Trade journal</h2><button id="exportJournal" class="secondary small">Export CSV</button></div></div>
+<div class="table-wrap"><table><thead><tr><th>Time</th><th>Side</th><th>Entry → Exit</th><th>P&L</th></tr></thead><tbody id="journal"><tr><td colspan="4">No completed trades yet.</td></tr></tbody></table></div>
+<button id="resetAll" class="ghost full">Reset paper account & journal</button>
+</section>
+<footer>SARA v1.0 • Paper trading only • No live orders or broker connection</footer>
+</main><script src="app.js"></script>
+</body></html>
